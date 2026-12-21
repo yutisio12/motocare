@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoCare — Service History &amp; Cost Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1B1B1B',
+        'dark-primary-container': '#D4D4D4',
+        'dark-on-primary-container': '#000000',
+        'dark-secondary': '#C6C6C6',
+        'dark-on-secondary': '#1B1B1B',
+        'dark-secondary-container': '#474747',
+        'dark-on-secondary-container': '#E2E2E2',
+        'dark-surface': '#131313',
+        'dark-surface-container-low': '#1B1B1B',
+        'dark-surface-container': '#1F1F1F',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#C6C6C6',
+        'dark-outline': '#919191',
+        'dark-outline-variant': '#474747',
+        'dark-safe': '#E2E2E2',
+        'dark-on-safe': '#1B1B1B',
+        'dark-safe-container': '#2A2A2A',
+        'dark-on-safe-container': '#E2E2E2',
+        'dark-warning': '#ABABAB',
+        'dark-on-warning': '#1B1B1B',
+        'dark-warning-container': '#353535',
+        'dark-on-warning-container': '#F1F1F1',
+        'dark-error': '#FFFFFF',
+        'dark-on-error': '#1B1B1B',
+        'dark-error-container': '#474747',
+        'dark-on-error-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'page-margin': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md min-h-[884px] bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar (Shared Shell) -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-card-gap flex items-center justify-between gap-card-gap">
+      <button type="button" class="flex items-center gap-gutter-sm px-card-gap py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant min-w-0 flex-1 text-left hover:bg-dark-surface-container-high transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-dark-primary text-title-lg shrink-0">two_wheeler</span>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Honda Vario 160 - BP 1234 XY</p>
+        </div>
+        <span class="material-symbols-outlined text-dark-on-surface-variant text-title-lg shrink-0">keyboard_arrow_down</span>
+      </button>
+
+      <button type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high shrink-0">
+        <span class="material-symbols-outlined text-title-lg">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">2</span>
+        </span>
+      </button>
+    </header>
+
+    <main class="px-page-margin py-page-margin flex flex-col gap-page-margin">
+
+      <!-- Bento Analytics Grid -->
+      <section aria-label="Annual Cost Analytics" class="grid grid-cols-2 gap-card-gap">
+        <!-- Hero Spend Tile (col-span-2 with monochrome gradient) -->
+        <div class="col-span-2 p-page-margin rounded-lg bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-card-gap">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant uppercase">Total Spent (2026)</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant tabular-nums">4 Records</span>
+          </div>
+
+          <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-primary tabular-nums">Rp 1,420,000</p>
+
+          <!-- Parts vs Service Fee Breakdown Bar -->
+          <div class="w-full h-2.5 rounded-full bg-dark-surface-container-low overflow-hidden flex">
+            <div class="h-full w-3/4 bg-dark-primary"></div>
+            <div class="h-full w-1/4 bg-dark-outline"></div>
+          </div>
+        </div>
+
+        <!-- Bento Breakdown Tile 1: Spare Parts -->
+        <div class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-dark-primary shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Parts (76%)</span>
+          </div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums">Rp 1,080,000</p>
+        </div>
+
+        <!-- Bento Breakdown Tile 2: Service Fee -->
+        <div class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-2 h-2 rounded-full bg-dark-outline shrink-0" aria-hidden="true"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Service (24%)</span>
+          </div>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums">Rp 340,000</p>
+        </div>
+      </section>
+
+      <!-- Chronological List of Service Records -->
+      <section aria-label="Service History" class="flex flex-col gap-card-gap">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Service History</h2>
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-md bg-gradient-to-r from-dark-primary to-dark-primary-container text-dark-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Log Service</span>
+          </button>
+        </div>
+
+        <!-- Record 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-page-margin rounded-lg bg-gradient-to-b from-dark-surface-container-high to-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">AHASS Astra Motor Batam</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">29 Oct 2026 • 10,770.5 km</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary" title="Receipt attached">
+                <span class="material-symbols-outlined text-body-md">receipt</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums whitespace-nowrap">Rp 185,000</span>
+            </div>
+          </header>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Oli Mesin</span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Oli Matic</span>
+          </div>
+        </article>
+
+        <!-- Record 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-page-margin rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Planet Ban Nagoya</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">12 Aug 2026 • 8,420.0 km</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary" title="Receipt attached">
+                <span class="material-symbols-outlined text-body-md">receipt</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums whitespace-nowrap">Rp 685,000</span>
+            </div>
+          </header>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Ban</span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Air Radiator</span>
+          </div>
+        </article>
+
+        <!-- Record 3 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-page-margin rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0 flex-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Bengkel Resmi Honda</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">04 Jun 2026 • 6,150.2 km</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-primary" title="Receipt attached">
+                <span class="material-symbols-outlined text-body-md">receipt</span>
+              </span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums whitespace-nowrap">Rp 390,000</span>
+            </div>
+          </header>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Fan Belt</span>
+            <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm">Oli Mesin</span>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav data-component-id="bottom-nav-default" data-component-type="bottom-nav" data-component-variant="default" aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-dark-surface-container border-t border-dark-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 items-center">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#track" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">my_location</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Track</span>
+      </a>
+      <a href="#service-log" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Service Log</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">settings_backup_restore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

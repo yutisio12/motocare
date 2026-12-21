@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoCare — Add / Edit Service Record</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1B1B1B',
+        'dark-primary-container': '#D4D4D4',
+        'dark-on-primary-container': '#000000',
+        'dark-secondary': '#C6C6C6',
+        'dark-on-secondary': '#1B1B1B',
+        'dark-secondary-container': '#474747',
+        'dark-on-secondary-container': '#E2E2E2',
+        'dark-surface': '#131313',
+        'dark-surface-container-low': '#1B1B1B',
+        'dark-surface-container': '#1F1F1F',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#C6C6C6',
+        'dark-outline': '#919191',
+        'dark-outline-variant': '#474747',
+        'dark-safe': '#E2E2E2',
+        'dark-on-safe': '#1B1B1B',
+        'dark-safe-container': '#2A2A2A',
+        'dark-on-safe-container': '#E2E2E2',
+        'dark-warning': '#ABABAB',
+        'dark-on-warning': '#1B1B1B',
+        'dark-warning-container': '#353535',
+        'dark-on-warning-container': '#F1F1F1',
+        'dark-error': '#FFFFFF',
+        'dark-on-error': '#1B1B1B',
+        'dark-error-container': '#474747',
+        'dark-on-error-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'page-margin': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md min-h-[884px] bg-dark-surface flex flex-col relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-card-gap flex items-center justify-between gap-card-gap">
+      <div class="flex items-center gap-card-gap">
+        <button type="button" aria-label="Back to Service Log" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </button>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Add Service Record</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Honda Vario 160 - BP 1234 XY</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-page-margin py-page-margin flex flex-col gap-page-margin">
+
+      <!-- Bento Header Fields -->
+      <section class="grid grid-cols-2 gap-card-gap">
+        <label class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Service Date</span>
+          <input type="date" value="2026-12-20" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+        </label>
+
+        <label class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Odometer (km)</span>
+          <input type="text" inputmode="decimal" value="12,450.5" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+        </label>
+
+        <div class="col-span-2 p-page-margin rounded-lg bg-gradient-to-b from-dark-surface-container-high to-dark-surface-container border border-dark-outline-variant flex flex-col gap-card-gap">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Workshop Name</span>
+            <input type="text" value="AHASS Astra Motor Batam" class="w-full px-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Notes</span>
+            <textarea rows="2" placeholder="Routine 12,000 km tune-up and CVT check" class="w-full px-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface placeholder-dark-on-surface-variant font-body text-body-md focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">Routine 12,000 km oil change and throttle body cleaning.</textarea>
+          </label>
+        </div>
+      </section>
+
+      <!-- Dynamic Spare Parts List -->
+      <section class="p-page-margin rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-card-gap">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Spare Parts List</h2>
+          <button type="button" id="add-part-btn" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary font-label text-label-sm hover:bg-dark-surface-container-highest">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Add Part</span>
+          </button>
+        </div>
+
+        <div id="parts-list" class="flex flex-col gap-card-gap">
+          <!-- Line Item 1 -->
+          <div class="part-row p-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <select aria-label="Part Name" class="flex-1 px-gutter-sm py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary">
+                <option selected>Oli Mesin</option>
+                <option>Oli Matic</option>
+                <option>Cuci Throttle Body</option>
+                <option>Air Radiator</option>
+                <option>Fan Belt</option>
+                <option>Ban</option>
+              </select>
+              <button type="button" aria-label="Remove part" class="remove-part-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-primary">
+                <span class="material-symbols-outlined text-title-lg">delete</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm items-end">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Qty</span>
+                <input type="number" min="1" value="1" class="part-qty w-full px-gutter-sm py-gutter-xs rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Unit Price</span>
+                <input type="number" value="85000" class="part-price w-full px-gutter-sm py-gutter-xs rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums">
+              </label>
+              <div class="flex flex-col gap-gutter-xs text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Subtotal</span>
+                <span data-design-text-token="body-md" class="part-subtotal font-body text-body-md text-dark-on-surface tabular-nums py-gutter-xs">Rp 85,000</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Line Item 2 -->
+          <div class="part-row p-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <select aria-label="Part Name" class="flex-1 px-gutter-sm py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md focus:border-dark-primary">
+                <option>Oli Mesin</option>
+                <option>Oli Matic</option>
+                <option selected>Cuci Throttle Body</option>
+                <option>Air Radiator</option>
+                <option>Fan Belt</option>
+                <option>Ban</option>
+              </select>
+              <button type="button" aria-label="Remove part" class="remove-part-btn inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-primary">
+                <span class="material-symbols-outlined text-title-lg">delete</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm items-end">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Qty</span>
+                <input type="number" min="1" value="1" class="part-qty w-full px-gutter-sm py-gutter-xs rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Unit Price</span>
+                <input type="number" value="45000" class="part-price w-full px-gutter-sm py-gutter-xs rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums">
+              </label>
+              <div class="flex flex-col gap-gutter-xs text-right">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Subtotal</span>
+                <span data-design-text-token="body-md" class="part-subtotal font-body text-body-md text-dark-on-surface tabular-nums py-gutter-xs">Rp 45,000</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Fee (Biaya Jasa) -->
+        <label class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-dark-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Service Fee (Biaya Jasa)</span>
+          <input id="service-fee-input" type="number" value="55000" class="w-full px-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+        </label>
+      </section>
+
+      <!-- Receipt Evidence Bento Tile -->
+      <section class="p-page-margin rounded-lg bg-gradient-to-b from-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-card-gap">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Receipt Evidence</h2>
+
+        <button type="button" class="w-full py-gutter-lg px-page-margin rounded-md border-2 border-dashed border-dark-outline-variant bg-dark-surface-container-low flex flex-col items-center justify-center gap-gutter-xs text-dark-on-surface-variant hover:border-dark-primary hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-lg-mobile text-dark-primary" aria-hidden="true">add_a_photo</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Attach Photo / Camera</span>
+        </button>
+
+        <div class="flex items-center gap-card-gap p-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant">
+          <img src="images/image_1.png" alt="Uploaded AHASS workshop receipt" class="w-14 h-16 object-cover rounded-sm grayscale shrink-0">
+          <div class="min-w-0 flex-1">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">AHASS_Receipt_20Dec.jpg</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Uploaded • 412 KB</p>
+          </div>
+          <button type="button" aria-label="Remove receipt photo" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-dark-on-surface-variant hover:text-dark-primary">
+            <span class="material-symbols-outlined text-title-lg">close</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Grand Total Summary -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-gradient-to-r from-dark-surface-container-high to-dark-surface-container border-t border-dark-outline-variant px-page-margin py-card-gap flex items-center justify-between gap-card-gap">
+      <div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Grand Total</p>
+        <p id="grand-total-display" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-primary tabular-nums">Rp 185,000</p>
+      </div>
+      <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="px-gutter-xl py-card-gap rounded-md bg-gradient-to-r from-dark-primary to-dark-primary-container text-dark-on-primary font-label text-label-lg hover:opacity-90">
+        <span data-design-text-token="label-lg">Save Record</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>

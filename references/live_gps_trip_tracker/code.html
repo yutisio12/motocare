@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoCare — Live GPS Trip Tracker</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1B1B1B',
+        'dark-primary-container': '#D4D4D4',
+        'dark-on-primary-container': '#000000',
+        'dark-secondary': '#C6C6C6',
+        'dark-on-secondary': '#1B1B1B',
+        'dark-secondary-container': '#474747',
+        'dark-on-secondary-container': '#E2E2E2',
+        'dark-surface': '#131313',
+        'dark-surface-container-low': '#1B1B1B',
+        'dark-surface-container': '#1F1F1F',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#C6C6C6',
+        'dark-outline': '#919191',
+        'dark-outline-variant': '#474747',
+        'dark-safe': '#E2E2E2',
+        'dark-on-safe': '#1B1B1B',
+        'dark-safe-container': '#2A2A2A',
+        'dark-on-safe-container': '#E2E2E2',
+        'dark-warning': '#ABABAB',
+        'dark-on-warning': '#1B1B1B',
+        'dark-warning-container': '#353535',
+        'dark-on-warning-container': '#F1F1F1',
+        'dark-error': '#FFFFFF',
+        'dark-on-error': '#1B1B1B',
+        'dark-error-container': '#474747',
+        'dark-on-error-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'page-margin': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md min-h-[884px] bg-dark-surface flex flex-col relative pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Floating GPS Status Pill -->
+    <header class="absolute top-page-margin left-page-margin right-page-margin z-20 flex items-center justify-between gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-sm px-card-gap py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant shadow-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-dark-primary" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">GPS Strong • Honda Vario 160</span>
+      </div>
+      <button type="button" id="toggle-summary-btn" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-sm rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant font-label text-label-sm hover:text-dark-on-surface shadow-lg">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">summarize</span>
+        <span data-design-text-token="label-sm">Summary</span>
+      </button>
+    </header>
+
+    <!-- 60%-Height Monochrome Dark Map View with White Route Polyline -->
+    <div class="relative w-full min-h-[440px] flex-1 bg-dark-surface-container-low overflow-hidden">
+      <img src="images/image_1.png" alt="Dark mode GPS street map of active ride route" class="w-full h-full object-cover absolute inset-0 grayscale opacity-75">
+
+      <!-- Active Route Polyline Overlay (Monochrome White) -->
+      <svg viewBox="0 0 390 440" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+        <path d="M 75 340 L 118 285 L 110 225 L 175 190 L 225 210 L 265 145 L 310 105" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="75" cy="340" r="7" fill="#C6C6C6" stroke="#131313" stroke-width="3"></circle>
+        <circle cx="310" cy="105" r="10" fill="#FFFFFF" stroke="#131313" stroke-width="3"></circle>
+      </svg>
+
+      <!-- Map Recenter Control -->
+      <button type="button" aria-label="Recenter map on current location" class="absolute bottom-6 right-page-margin z-10 w-10 h-10 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface flex items-center justify-center shadow-lg hover:bg-dark-surface-container-high">
+        <span class="material-symbols-outlined text-title-lg">my_location</span>
+      </button>
+    </div>
+
+    <!-- Bottom Floating Bento Telemetry Sheet -->
+    <section aria-label="Live Trip Telemetry" class="relative z-20 -mt-4 rounded-t-lg bg-gradient-to-b from-dark-surface-container-high to-dark-surface-container border-t border-dark-outline-variant px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-card-gap">
+      <div class="grid grid-cols-2 gap-card-gap">
+        <!-- Hero Distance Bento Tile (col-span-2) -->
+        <div class="col-span-2 p-card-gap rounded-md bg-gradient-to-r from-dark-surface-container-highest via-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex items-center justify-between">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Distance</span>
+            <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-primary tabular-nums">12.4 km</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">Odo 12,462.9 km</span>
+        </div>
+
+        <!-- Duration Tile -->
+        <div class="p-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Duration</span>
+          <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">00:14:22</span>
+        </div>
+
+        <!-- Avg Speed Tile -->
+        <div class="p-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Avg Speed</span>
+          <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-dark-on-surface tabular-nums">51.8 km/h</span>
+        </div>
+      </div>
+
+      <!-- Large Circular START / STOP Button -->
+      <div class="flex items-center justify-center gap-gutter-xl pt-gutter-xs">
+        <button type="button" aria-label="Pause ride" class="w-12 h-12 rounded-full bg-dark-surface-container-highest border border-dark-outline-variant text-dark-on-surface flex items-center justify-center hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg">pause</span>
+        </button>
+
+        <button type="button" id="stop-ride-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="w-20 h-20 rounded-full bg-gradient-to-b from-dark-primary to-dark-primary-container text-dark-on-primary flex flex-col items-center justify-center gap-0.5 shadow-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-headline-lg-mobile" style="font-variation-settings: &#39;FILL&#39; 1;">stop</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Stop</span>
+        </button>
+
+        <div class="w-12 h-12 flex flex-col items-center justify-center text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg">route</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Ride Summary Modal -->
+    <div id="post-ride-modal" hidden role="dialog" aria-modal="true" aria-labelledby="post-ride-title" class="fixed inset-0 z-50 bg-dark-surface/80 flex items-center justify-center p-page-margin">
+      <div class="w-full max-w-sm p-gutter-xl rounded-lg bg-gradient-to-br from-dark-surface-container-high to-dark-surface-container border border-dark-outline-variant flex flex-col gap-page-margin shadow-2xl">
+        <header class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-dark-primary text-headline-lg-mobile">check_circle</span>
+            <h2 id="post-ride-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Ride Complete</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">00:14:22</span>
+        </header>
+
+        <div class="p-page-margin rounded-md bg-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Odometer Update</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums">+12.4 km added to 12,450.5 km</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-primary tabular-nums">New Total: 12,462.9 km</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-card-gap">
+          <button type="button" id="discard-ride-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="py-card-gap px-page-margin rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-highest">
+            <span data-design-text-token="label-lg">Discard</span>
+          </button>
+          <button type="button" id="save-ride-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="py-card-gap px-page-margin rounded-md bg-dark-primary text-dark-on-primary font-label text-label-lg hover:opacity-90">
+            <span data-design-text-token="label-lg">Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav data-component-id="bottom-nav-default" data-component-type="bottom-nav" data-component-variant="default" aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-dark-surface-container border-t border-dark-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 items-center">
+      <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#track" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">my_location</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Track</span>
+      </a>
+      <a href="#service-log" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Service Log</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">settings_backup_restore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var modal = document.getElementById('post-ride-modal');
+      var stopBtn = document.getElementById('stop-ride-btn');
+      var summaryBtn = document.getElementById('toggle-summary-btn');
+      var discardBtn = document.getElementById('discard-ride-btn');
+      var saveBtn = document.getElementById('save-ride-btn');
+
+      stopBtn.addEventListener('click', function () { modal.hidden = false; });
+      summaryBtn.addEventListener('click', function () { modal.hidden = false; });
+      discardBtn.addEventListener('click', function () { modal.hidden = true; });
+      saveBtn.addEventListener('click', function () { modal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoCare — Part Reminder Detail &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1B1B1B',
+        'dark-primary-container': '#D4D4D4',
+        'dark-on-primary-container': '#000000',
+        'dark-secondary': '#C6C6C6',
+        'dark-on-secondary': '#1B1B1B',
+        'dark-secondary-container': '#474747',
+        'dark-on-secondary-container': '#E2E2E2',
+        'dark-surface': '#131313',
+        'dark-surface-container-low': '#1B1B1B',
+        'dark-surface-container': '#1F1F1F',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#C6C6C6',
+        'dark-outline': '#919191',
+        'dark-outline-variant': '#474747',
+        'dark-safe': '#E2E2E2',
+        'dark-on-safe': '#1B1B1B',
+        'dark-safe-container': '#2A2A2A',
+        'dark-on-safe-container': '#E2E2E2',
+        'dark-warning': '#ABABAB',
+        'dark-on-warning': '#1B1B1B',
+        'dark-warning-container': '#353535',
+        'dark-on-warning-container': '#F1F1F1',
+        'dark-error': '#FFFFFF',
+        'dark-on-error': '#1B1B1B',
+        'dark-error-container': '#474747',
+        'dark-on-error-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'page-margin': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md min-h-[884px] bg-dark-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-card-gap flex items-center justify-between gap-card-gap">
+      <div class="flex items-center gap-card-gap">
+        <button type="button" aria-label="Back to Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </button>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Oli Mesin</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Honda Vario 160</p>
+        </div>
+      </div>
+
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+        <span data-design-text-token="label-sm">Due Soon</span>
+      </span>
+    </header>
+
+    <main class="px-page-margin py-page-margin flex-1 flex flex-col gap-page-margin">
+
+      <!-- Bento Countdown Grid -->
+      <section class="grid grid-cols-2 gap-card-gap">
+        <div class="col-span-2 p-page-margin rounded-lg bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-card-gap">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Remaining Life</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-primary tabular-nums">84% used</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-dark-surface-container-low overflow-hidden">
+            <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-dark-on-surface-variant to-dark-primary"></div>
+          </div>
+        </div>
+
+        <div class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">By Distance</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface tabular-nums">320 km left</p>
+        </div>
+
+        <div class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">By Time</p>
+          <p data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface tabular-nums">9 days left</p>
+        </div>
+
+        <!-- Logic Badge (col-span-2 gradient) -->
+        <div class="col-span-2 p-card-gap rounded-lg bg-gradient-to-r from-dark-surface-container-highest to-dark-surface-container-high border border-dark-outline flex items-center gap-card-gap text-dark-primary">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">rule</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Triggers whichever comes first</span>
+        </div>
+      </section>
+
+      <!-- Last Service Baseline -->
+      <section class="p-page-margin rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-card-gap">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Last Service Baseline</h2>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Last Service Date</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-card-gap text-dark-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">calendar_today</span>
+            <input type="date" value="2026-10-29" class="w-full pl-10 pr-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </div>
+        </label>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Last Service Odometer (km)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-card-gap text-dark-on-surface-variant text-title-lg pointer-events-none" aria-hidden="true">speed</span>
+            <input type="text" inputmode="decimal" value="10,770.5" class="w-full pl-10 pr-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </div>
+        </label>
+      </section>
+
+      <!-- Interval Limits -->
+      <section class="p-page-margin rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col gap-card-gap">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Reminder Interval Limits</h2>
+
+        <div class="grid grid-cols-2 gap-card-gap">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Limit by KM</span>
+            <input type="text" inputmode="numeric" value="2,000 km" class="w-full px-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Limit by Months</span>
+            <input type="text" inputmode="numeric" value="2 months" class="w-full px-card-gap py-card-gap rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="mt-auto pt-gutter-sm flex flex-col gap-card-gap">
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-card-gap px-gutter-lg rounded-md bg-gradient-to-r from-dark-primary to-dark-primary-container text-dark-on-primary font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Save Reminder Settings</span>
+        </button>
+        <button type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full py-card-gap px-gutter-lg rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-highest">
+          <span data-design-text-token="label-lg">Log Service Now</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+
+</body></html>

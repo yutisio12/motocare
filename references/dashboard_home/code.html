@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoCare — Dashboard / Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#1B1B1B',
+        'dark-primary-container': '#D4D4D4',
+        'dark-on-primary-container': '#000000',
+        'dark-secondary': '#C6C6C6',
+        'dark-on-secondary': '#1B1B1B',
+        'dark-secondary-container': '#474747',
+        'dark-on-secondary-container': '#E2E2E2',
+        'dark-surface': '#131313',
+        'dark-surface-container-low': '#1B1B1B',
+        'dark-surface-container': '#1F1F1F',
+        'dark-surface-container-high': '#2A2A2A',
+        'dark-surface-container-highest': '#353535',
+        'dark-on-surface': '#E2E2E2',
+        'dark-on-surface-variant': '#C6C6C6',
+        'dark-outline': '#919191',
+        'dark-outline-variant': '#474747',
+        'dark-safe': '#E2E2E2',
+        'dark-on-safe': '#1B1B1B',
+        'dark-safe-container': '#2A2A2A',
+        'dark-on-safe-container': '#E2E2E2',
+        'dark-warning': '#ABABAB',
+        'dark-on-warning': '#1B1B1B',
+        'dark-warning-container': '#353535',
+        'dark-on-warning-container': '#F1F1F1',
+        'dark-error': '#FFFFFF',
+        'dark-on-error': '#1B1B1B',
+        'dark-error-container': '#474747',
+        'dark-on-error-container': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'card-gap': '12px',
+        'page-margin': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Rubik"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface min-h-[884px] flex justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md min-h-[884px] bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-page-margin py-card-gap flex items-center justify-between gap-card-gap">
+      <button type="button" class="flex items-center gap-gutter-sm px-card-gap py-gutter-sm rounded-md bg-dark-surface-container border border-dark-outline-variant min-w-0 flex-1 text-left hover:bg-dark-surface-container-high transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-dark-primary text-title-lg shrink-0">two_wheeler</span>
+        <div class="min-w-0 flex-1">
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Honda Vario 160 - BP 1234 XY</p>
+        </div>
+        <span class="material-symbols-outlined text-dark-on-surface-variant text-title-lg shrink-0">keyboard_arrow_down</span>
+      </button>
+
+      <button type="button" aria-label="Notifications (2 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high shrink-0">
+        <span class="material-symbols-outlined text-title-lg">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm tabular-nums">
+          <span data-design-text-token="label-sm">2</span>
+        </span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin py-page-margin flex flex-col gap-page-margin">
+
+      <!-- Bento Hero Telemetry Grid -->
+      <section aria-label="Odometer Summary" class="grid grid-cols-2 gap-card-gap">
+        <!-- Hero Odometer Bento Tile (col-span-2 with monochrome gradient) -->
+        <div class="col-span-2 p-page-margin rounded-lg bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-card-gap">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs text-dark-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md">speed</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Total Odometer</span>
+            </div>
+            <button type="button" id="edit-km-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-xs px-card-gap py-gutter-xs rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-sm">Edit KM</span>
+            </button>
+          </div>
+
+          <p id="odometer-display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-primary tabular-nums">12,450.5 km</p>
+
+          <!-- Inline Quick Edit KM (hidden by default) -->
+          <div id="edit-km-form" hidden class="flex items-center gap-gutter-sm pt-gutter-xs">
+            <input id="edit-km-input" type="text" inputmode="decimal" value="12450.5" aria-label="New odometer reading" class="flex-1 px-card-gap py-gutter-sm rounded-md bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface font-body text-body-md tabular-nums focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+            <button type="button" id="save-km-btn" class="px-card-gap py-gutter-sm rounded-md bg-dark-primary text-dark-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Update</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bento Stat Tile 1: Alerts -->
+        <div class="p-card-gap rounded-lg bg-gradient-to-b from-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Service Alerts</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-primary tabular-nums">1 Overdue • 2 Due</p>
+        </div>
+
+        <!-- Bento Stat Tile 2: Last Ride -->
+        <div class="p-card-gap rounded-lg bg-gradient-to-b from-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Last GPS Ride</span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface tabular-nums">+12.4 km</p>
+        </div>
+      </section>
+
+      <!-- Maintenance Health Bento Grid -->
+      <section aria-label="Maintenance Health Overview" class="flex flex-col gap-card-gap">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Maintenance Health</h2>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">6 Monitored Parts</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-card-gap">
+          <!-- 1. Cuci Throttle Body (Featured Overdue Bento Tile - col-span-2) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-2 p-page-margin rounded-lg bg-gradient-to-br from-dark-surface-container-highest via-dark-surface-container to-dark-surface-container-low border border-dark-primary flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Cuci Throttle Body</h3>
+                <span data-component-id="badge-overdue" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-sm shrink-0">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">warning</span>
+                  <span data-design-text-token="label-sm">Overdue</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Reset or log service for Cuci Throttle Body" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-primary text-dark-on-primary hover:opacity-90 shrink-0">
+                <span class="material-symbols-outlined text-title-lg">build</span>
+              </button>
+            </header>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container-low overflow-hidden">
+              <div class="h-full w-full rounded-full bg-gradient-to-r from-dark-on-surface-variant to-dark-primary"></div>
+            </div>
+            <footer class="flex items-center justify-between text-dark-primary">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">-180 km overdue</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">14 days overdue</span>
+            </footer>
+          </article>
+
+          <!-- 2. Oli Mesin (Warning) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-card-gap rounded-lg bg-gradient-to-b from-dark-surface-container-high to-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Oli Mesin</h3>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm w-fit">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Due Soon</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Reset or log service for Oli Mesin" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container-highest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high shrink-0">
+                <span class="material-symbols-outlined text-body-md">build</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-low overflow-hidden">
+                <div class="h-full w-4/5 rounded-full bg-dark-warning"></div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">320 km • 9 days</p>
+            </div>
+          </article>
+
+          <!-- 3. Fan Belt (Warning) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-card-gap rounded-lg bg-gradient-to-b from-dark-surface-container-high to-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Fan Belt</h3>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-warning-container text-dark-on-warning-container font-label text-label-sm w-fit">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                  <span data-design-text-token="label-sm">Due Soon</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Reset or log service for Fan Belt" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container-highest border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high shrink-0">
+                <span class="material-symbols-outlined text-body-md">build</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-low overflow-hidden">
+                <div class="h-full w-3/4 rounded-full bg-dark-warning"></div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">850 km • 18 days</p>
+            </div>
+          </article>
+
+          <!-- 4. Oli Matic (Safe) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Oli Matic</h3>
+                <span data-component-id="badge-safe" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-safe-container text-dark-on-safe-container font-label text-label-sm w-fit">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">Safe</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Reset or log service for Oli Matic" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-highest shrink-0">
+                <span class="material-symbols-outlined text-body-md">build</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-low overflow-hidden">
+                <div class="h-full w-2/5 rounded-full bg-dark-safe"></div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">2,150 km • 2 mo</p>
+            </div>
+          </article>
+
+          <!-- 5. Air Radiator (Safe) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-card-gap rounded-lg bg-dark-surface-container border border-dark-outline-variant flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-xs">
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Air Radiator</h3>
+                <span data-component-id="badge-safe" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-safe-container text-dark-on-safe-container font-label text-label-sm w-fit">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">Safe</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Reset or log service for Air Radiator" class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-highest shrink-0">
+                <span class="material-symbols-outlined text-body-md">build</span>
+              </button>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-full h-1.5 rounded-full bg-dark-surface-container-low overflow-hidden">
+                <div class="h-full w-1/3 rounded-full bg-dark-safe"></div>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant tabular-nums">4,800 km • 5 mo</p>
+            </div>
+          </article>
+
+          <!-- 6. Ban (Full-width Bento Tile - col-span-2) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-2 p-page-margin rounded-lg bg-gradient-to-r from-dark-surface-container to-dark-surface-container-low border border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface truncate">Ban</h3>
+                <span data-component-id="badge-safe" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-dark-safe-container text-dark-on-safe-container font-label text-label-sm shrink-0">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-sm">Safe</span>
+                </span>
+              </div>
+              <button type="button" aria-label="Reset or log service for Ban" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-highest shrink-0">
+                <span class="material-symbols-outlined text-title-lg">build</span>
+              </button>
+            </header>
+            <div class="w-full h-1.5 rounded-full bg-dark-surface-container-low overflow-hidden">
+              <div class="h-full w-1/4 rounded-full bg-dark-safe"></div>
+            </div>
+            <footer class="flex items-center justify-between text-dark-on-surface-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">6,400 km left</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">7 months left</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating CTA: Start Ride -->
+    <div class="fixed bottom-20 left-1/2 -translate-x-1/2 w-full max-w-md px-page-margin pointer-events-none flex justify-end z-30">
+      <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="pointer-events-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-card-gap rounded-full bg-gradient-to-r from-dark-primary to-dark-primary-container text-dark-on-primary font-label text-label-lg shadow-lg hover:opacity-90 active:scale-95 transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="label-lg">Start Ride</span>
+      </button>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav data-component-id="bottom-nav-default" data-component-type="bottom-nav" data-component-variant="default" aria-label="Primary Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 bg-dark-surface-container border-t border-dark-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-4 items-center">
+      <a href="#home" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="#track" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">my_location</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Track</span>
+      </a>
+      <a href="#service-log" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Service Log</span>
+      </a>
+      <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-title-lg">settings_backup_restore</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var editBtn = document.getElementById('edit-km-btn');
+      var form = document.getElementById('edit-km-form');
+      var input = document.getElementById('edit-km-input');
+      var saveBtn = document.getElementById('save-km-btn');
+      var display = document.getElementById('odometer-display');
+
+      editBtn.addEventListener('click', function () {
+        form.hidden = !form.hidden;
+        if (!form.hidden) input.focus();
+      });
+
+      saveBtn.addEventListener('click', function () {
+        var val = parseFloat(input.value.replace(/,/g, ''));
+        if (!isNaN(val)) {
+          display.textContent = val.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' km';
+        }
+        form.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
