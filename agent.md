@@ -6,7 +6,7 @@
 > - `plan.md` defines **in what order** it gets built and what "done" means.
 > - This file defines **how** to work in this repository.
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 ---
 
@@ -24,10 +24,10 @@ The app is **offline-first**, uses **shared Compose Multiplatform UI**, and foll
 
 ## 2. Current State
 
-- The repository contains `references/`, `.gitignore`, and these planning documents.
-- **No Gradle project or application source exists yet.**
-- Step 1 (foundation) has been designed but **not implemented**. Do not treat the proposed files in `context.md` as approved until the user confirms Step 1.
-- Always update `plan.md` when a step starts or finishes.
+- Steps 0–5 are implemented (execution confirmed by the user on 2026-12-22): `androidApp/`, `composeApp/`, `iosApp/`, `supabase/`, fonts/licenses, and shared Compose UI/ViewModels/repositories/platform actuals.
+- Verified: `:composeApp:testAndroidHostTest` (124 tests, 0 failures, 0 skipped), `:androidApp:assembleDebug` (APK produced), `:composeApp:compileKotlinIosArm64`, `:composeApp:compileKotlinIosSimulatorArm64`.
+- Not verified on this Windows host: live PostgreSQL migration/RLS/storage/triggers, live Supabase Auth/sync/receipt upload, live Google Drive OAuth/API, iOS Xcode link/build/run, and all on-device/emulator checks (GPS background tracking, camera/gallery, notifications, file pickers, visual parity). No credentials are configured yet (`local.properties` only has `sdk.dir`).
+- See `plan.md` §11 and `context.md` §10.1 for the current status and verification limits. Always update `plan.md` when a step starts or finishes.
 
 ## 3. Non-Negotiable Rules
 
@@ -106,26 +106,28 @@ The app is **offline-first**, uses **shared Compose Multiplatform UI**, and foll
 ```text
 androidApp/                  # Thin Android application host
 composeApp/
+  build.gradle.kts           # KMP config, AppConfig generation, dependencies
   src/commonMain/
-    composeResources/        # Fonts, strings, images
-    sqldelight/              # Local DB schema and queries
+    composeResources/font/   # Bundled fonts (Plus Jakarta Sans, Rubik, Spline Sans Mono)
+    sqldelight/com/motocare/app/data/local/db/MotoCare.sq
     kotlin/com/motocare/app/
-      core/designsystem/     # MotoCareTheme + shared components
-      core/mvi/              # Shared MVI base classes
-      core/common/           # Formatters, clock, Haversine, Result helpers
-      domain/                # Pure models, repository interfaces, use cases
-      data/                  # SQLDelight, Supabase, Drive, backup, repositories
-      platform/              # expect declarations
-      feature/               # dashboard, tracker, servicelog, reminders, syncbackup, motorcycles
-      navigation/            # AppNavHost, bottom bar, routes
+      core/designsystem/     # theme/ + components/
+      core/mvi/              # MviViewModel base
+      core/common/           # Formatters, Geo/Haversine, TimeAndIds
+      domain/                # Models, ReminderCalculator, repository interfaces
+      data/                  # local/, repository/ (SQLDelight), remote/ (Supabase, Ktor Drive), backup/ (XML)
+      platform/              # expect declarations + shared service interfaces
+      feature/               # root, dashboard, reminder, tracker, service, settings
       di/                    # Koin modules
-  src/androidMain/           # actual implementations, Android manifest
-  src/iosMain/               # actual implementations, iOS entry point
+      App.kt                 # MotoCareApp(), Routes, NavHost, main tabs
+  src/androidMain/           # Android actual implementations, AndroidManifest.xml
+  src/iosMain/               # iOS actual implementations, MainViewController.kt
   src/commonTest/            # Pure domain tests
-  src/androidHostTest/       # JVM/DB tests
+  src/androidHostTest/       # JVM host tests (JUnit4, in-memory SQLite, Ktor MockEngine)
 iosApp/                      # Xcode host project
 supabase/migrations/         # PostgreSQL schema, RLS, storage policies
 references/                  # Read-only design source of truth
+licenses/                    # Font OFL licenses
 ```
 
 Keep this structure unless a real need forces a change; record the reason in `context.md` and `plan.md`.
@@ -149,19 +151,24 @@ Keep this structure unless a real need forces a change; record the reason in `co
 
 ## 6. Verification
 
-Run checks before claiming a step is complete. The Gradle project does not exist yet; once Step 1 is implemented:
+Run checks before claiming a step is complete. From the repository root on Windows:
 
 ```powershell
-# Windows
-.\gradlew.bat :androidApp:assembleDebug
-.\gradlew.bat :composeApp:tasks --all    # discover exact KMP test/lint task names
+.\gradlew.bat :composeApp:testAndroidHostTest --console=plain
+.\gradlew.bat :androidApp:assembleDebug --console=plain
+.\gradlew.bat :composeApp:compileKotlinIosArm64 :composeApp:compileKotlinIosSimulatorArm64 --console=plain
 ```
 
 ```bash
 # macOS/Linux
+./gradlew :composeApp:testAndroidHostTest
 ./gradlew :androidApp:assembleDebug
-./gradlew :composeApp:tasks --all
+./gradlew :composeApp:compileKotlinIosArm64 :composeApp:compileKotlinIosSimulatorArm64
 ```
+
+- `:composeApp:testAndroidHostTest` runs both `commonTest` (pure domain) and `androidHostTest` (JUnit4 + in-memory SQLite + Ktor MockEngine).
+- Host test reports: XML under `composeApp/build/test-results/testAndroidHostTest/TEST-*.xml`.
+- PowerShell pipelines that filter Gradle output can report a spurious `Exit code 1`; confirm the log tail (`BUILD SUCCESSFUL`) and expected artifacts before judging the result.
 
 - Run the relevant shared/host unit tests for every change. At minimum, domain logic changes require tests.
 - iOS compilation and simulator/device checks require macOS with Xcode; they cannot be verified from the Windows workspace. State this honestly in status updates.
@@ -181,7 +188,7 @@ Run checks before claiming a step is complete. The Gradle project does not exist
 
 1. Read `agent.md`, `context.md`, `plan.md`, and the relevant reference files.
 2. Check `git status` and existing files before editing; never overwrite unrelated user work.
-3. Work on one step at a time. The original working agreement is to **wait for user confirmation after Step 1** before implementing Step 2, and continue incrementally after that.
+3. Work on one step at a time. The user confirmed execution of Steps 1–5 on 2026-12-22; continue incrementally and keep verification honest when changing code.
 4. When a requirement is ambiguous, choose the option most consistent with the references, record it in `context.md`, and ask only if it materially changes product behaviour.
 5. Do not edit `references/` to make code generation easier.
 6. At the end of each work session, update the progress log in `plan.md` and any changed decisions.
@@ -199,3 +206,6 @@ Run checks before claiming a step is complete. The Gradle project does not exist
 - **Generated columns:** `subtotal`, `grand_total`, `total_parts_cost` (trigger-owned), `next_service_*`, `distance_km`, and `*_km` odometer fields are server-managed. Exclude them from write DTOs.
 - **Soft-deleted records:** every sync read and analytics query must filter `deleted_at IS NULL` unless explicitly inspecting tombstones.
 - **Formatting:** use centralized formatters; do not scatter `String.format` calls across screens.
+- **Host-test Main dispatcher:** ViewModels using SQLDelight observation flows resume emissions from `Dispatchers.Default`; in `@After`, cancel `viewModel.viewModelScope` and do not call `Dispatchers.resetMain()` in the same teardown — otherwise late emissions fail with "Dispatchers.Main was accessed…". The next `@Before` installs a fresh `UnconfinedTestDispatcher`.
+- **AppConfig:** `composeApp/build.gradle.kts` generates `AppConfig` from untracked `local.properties` or env vars (`SUPABASE_URL`/`motocare.supabase.url`, `SUPABASE_ANON_KEY`/`motocare.supabase.anonKey`, `DRIVE_BACKUP_FOLDER`, `DRIVE_SCOPE`). Never hard-code credentials or commit `local.properties`; only the Supabase anon key is allowed.
+- **iOS Info.plist:** Google Drive OAuth reads `MotoCareDriveClientId` and expects URL scheme `motocare:/oauth2redirect`; keep those in the untracked/config layer and do not add a client secret to the app.
